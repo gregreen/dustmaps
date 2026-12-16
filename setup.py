@@ -109,6 +109,10 @@ def fetch_pg2010():
 def fetch_gaia_tge():
     import dustmaps.gaia_tge
     dustmaps.gaia_tge.fetch()
+    
+def fetch_gaia_tge_dr4():
+    import dustmaps.gaia_tge_dr4
+    dustmaps.gaia_tge_dr4.fetch()
 
 def fetch_bh():
     print('Burstein & Heiles (1982) is already installed by default.')
@@ -143,6 +147,7 @@ class FetchCommand(distutils.cmd.Command):
         'leike2020': fetch_leike2020,
         'edenhofer2023': fetch_edenhofer2023,
         'gaia_tge': fetch_gaia_tge,
+        'gaia_tge_dr4': fetch_gaia_tge_dr4,
         'decaps':fetch_decaps
     }
 
