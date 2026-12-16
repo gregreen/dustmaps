@@ -27,6 +27,7 @@ The currently supported dust maps are:
 14. Chiang (2023; CSFD)
 15. Zucker, Saydjari, & Speagle et al. (2025; DECaPS)
 16. Delchambre et al. (2022; Gaia TGE)
+17. Creevey et al. (2026; Gaia TGE DR4)
 
 To request addition of another dust map in this package, [file an issue on
 GitHub](https://github.com/gregreen/dustmaps/issues), or submit a pull request.
@@ -105,6 +106,9 @@ interpreter and running:
     >>>
     >>> import dustmaps.gaia_tge
     >>> dustmaps.gaia_tge.fetch()
+    >>>
+    >>> import dustmaps.gaia_tge_dr4
+    >>> dustmaps.gaia_tge_dr4.fetch()
     >>>
     >>> import dustmaps.decaps
     >>> dustmaps.decaps.fetch()
