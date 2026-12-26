@@ -151,7 +151,8 @@ def gal_to_shape(gal, shape):
     b = np.reshape(gal.b.deg, shape)*units.deg
 
     has_dist = hasattr(gal.distance, 'kpc')
-    d = np.reshape(gal.distance.kpc, shape)*units.kpc if has_dist else None
+    # Going through kpc can move a point just past the edge of a map.
+    d = gal.distance.reshape(shape) if has_dist else None
 
     return coordinates.SkyCoord(l, b, distance=d, frame='galactic')
 

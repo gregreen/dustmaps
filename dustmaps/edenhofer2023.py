@@ -705,9 +705,11 @@ def _interp_weights(radii, nside, nest, lon, lat, dist):
     )
     idx_r = np.searchsorted(radii, dist)
     idx_l = idx_r - 1
-    mask = (idx_l < 0) | (idx_r >= radii.size)
+    mask = (dist < radii[0]) | (idx_r >= radii.size)
     idx_l, idx_r = idx_l.clip(0, radii.size - 1), idx_r.clip(0, radii.size - 1)
     wgt_los = np.abs(np.stack((radii[idx_r] - dist, radii[idx_l] - dist)))
+    # At the first center both indices clip to zero and both distances vanish.
+    wgt_los[:, idx_l == idx_r] = [[1.], [0.]]
     wgt_los /= wgt_los.sum(axis=0)
 
     assert wgt_pos.ndim == 2

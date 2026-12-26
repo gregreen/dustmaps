@@ -265,9 +265,27 @@ class RepackTestCase(unittest.TestCase):
             query(coords, integrated=True),
             self.mmap(integrated=True)(coords))
 
+    def test_query_at_radial_bin_centers(self):
+        """The first and last published distances are inside the map."""
+        from healpy import pix2ang
+
+        lon, lat = pix2ang(NSIDE, 0, nest=True, lonlat=True)
+        with fits.open(self._fits) as hdus:
+            expected = hdus[1].data[..., 0]
+            if self.with_samples:
+                expected = expected.mean(axis=0)
+        for query in (self.mmap(), self.fits()):
+            for dtype in (np.float32, np.float64):
+                distances = query.distances.astype(dtype)
+                coords = SkyCoord(l=lon * u.deg, b=lat * u.deg,
+                                  distance=distances, frame='galactic')
+                with np.errstate(invalid='raise'):
+                    values = query(coords)
+                np.testing.assert_allclose(values, expected, rtol=1e-6)
+
     def test_out_of_range_queries_are_nan(self):
         far = SkyCoord(l=[0., 10.] * u.deg, b=[0., 5.] * u.deg,
-                       distance=[1e6, 1e6] * u.pc, frame='galactic')
+                       distance=[0., 1e6] * u.pc, frame='galactic')
         mmap = self.mmap(integrated=True)
         self.assertTrue(np.all(np.isnan(mmap(far))))
         self.assertTrue(np.all(np.isnan(mmap(far, integrated=False))))
