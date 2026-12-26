@@ -34,6 +34,10 @@ class Leike2020Query(DustMap):
     """
     A class for querying the Leike, Glatzle & Ensslin (2020) dust map.
 
+    The map covers a box in heliocentric Galactic Cartesian coordinates,
+    with x and y in [-370, 370) pc and z in [-270, 270) pc. Queries outside
+    this volume return NaN.
+
     For details on how to use this map, see the original paper:
     https://ui.adsabs.harvard.edu/abs/2020A%26A...639A.138L/abstract.
 
@@ -82,8 +86,10 @@ class Leike2020Query(DustMap):
     @ensure_flat_coords
     def query(self, coords, component='mean'):
         """
-        Returns the extinction density (in e-foldings / kpc, in Gaia G-band)
-        at the given coordinates.
+        Returns the Gaia G-band extinction density in e-foldings per parsec.
+
+        To obtain the optical depth along a sightline, multiply each mean
+        density by the path length in parsecs through its voxel and sum.
 
         Args:
             coords (:obj:`astropy.coordinates.SkyCoord`): Coordinates at which
@@ -94,7 +100,7 @@ class Leike2020Query(DustMap):
                 standard deviation of extinction density). Defaults to 'mean'.
 
         Returns:
-            The extinction density, in units of e-foldings / kpc, as either a
+            The extinction density, in units of e-foldings / pc, as either a
             numpy array or float, with the same shape as the input
             :obj:`coords`.
         """
